@@ -1,0 +1,35 @@
+import discord , os , random
+from discord.ext import commands
+
+# Configuración de intents
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+# Prefijo de comandos
+bot = commands.Bot(command_prefix="!", intents=intents)
+# Evento cuando el bot se conecta
+@bot.event
+async def on_ready():
+    print(f"✅ Bot conectado como {bot.user}")
+
+@bot.command()
+async def reto(ctx):import random
+
+    retos = [
+        "Haz 10 flexiones",
+        "Cuenta un chiste",
+        "Envía un meme",
+        "Escribe tu comida favorita",
+        "Menciona a alguien del servidor",
+        "Di una palabra al revés",
+        "Cuenta una historia corta",
+        "Envía tu último emoji usado"
+    ]
+
+    reto_aleatorio = random.choice(retos)
+
+    await ctx.send(f"🎯 Tu reto es: {reto_aleatorio}")
+
+
+bot.run("")
+
